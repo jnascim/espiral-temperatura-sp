@@ -1,0 +1,6 @@
+dados/a701/
+saida/
+tmp*/
+.venv/
+__pycache__/
+.DS_Store
