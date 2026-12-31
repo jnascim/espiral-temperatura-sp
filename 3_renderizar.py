@@ -1,12 +1,14 @@
 """Gera a página interativa e os vídeos MP4 (fundo preto e branco), usando o Chrome em modo headless.
 
-Com um número de quadro como argumento (0 a 899), grava só um PNG de teste por fundo.
+Com um número de quadro como argumento (0 a 899), grava só um PNG por fundo.
+Um segundo argumento define a altura em pixels (3840 = 4K): 3_renderizar.py 899 3840
 """
 import sys,os,subprocess,tempfile,threading,re,shutil
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from urllib.parse import urlparse,parse_qs
 import imageio_ffmpeg
 OUT='saida';only=sys.argv[1] if len(sys.argv)>1 else None
+ALTURA=sys.argv[2] if len(sys.argv)>2 else '1350'
 CHROME=os.environ.get('CHROME','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 html=open('modelo.html',encoding='utf8').read().replace('/*DATA*/',open(OUT+'/data.json').read())
 open(OUT+'/espiral_temperatura_sao_paulo.html','w',encoding='utf8').write(html)
@@ -27,7 +29,7 @@ C=[];tmp=[]
 for t in ev:
     if not only:P[t]=subprocess.Popen([ff,'-y','-loglevel','error','-f','image2pipe','-framerate','30','-c:v','png','-i','-','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-movflags','+faststart',f'{OUT}/espiral_sao_paulo_fundo_{nm[t]}.mp4'],stdin=subprocess.PIPE)
     d=tempfile.mkdtemp(dir='.');tmp.append(d)
-    C.append(subprocess.Popen([CHROME,'--headless=new','--no-first-run','--user-data-dir='+os.path.abspath(d),f'http://127.0.0.1:{sv.server_port}/?th={t}'+(f'&f={only}' if only else '')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
+    C.append(subprocess.Popen([CHROME,'--headless=new','--no-first-run','--user-data-dir='+os.path.abspath(d),f'http://127.0.0.1:{sv.server_port}/?th={t}'+(f'&f={only}&h={ALTURA}' if only else '')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
 ok=[e.wait(280) for e in ev.values()];print('ok',ok)
 for p in P.values():p.stdin.close();print('ffmpeg',p.wait())
 for p in C:p.terminate();p.wait()

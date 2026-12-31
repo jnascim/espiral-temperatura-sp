@@ -2,6 +2,8 @@
 
 Scripts que completam a série diária do Mirante de Santana (INMET) e geram uma espiral animada com o desvio da temperatura média em relação a 1961–1990: página interativa e vídeos com fundo preto e branco.
 
+![Espiral de temperatura de São Paulo, 1961–2026](imagens/espiral_sao_paulo_fundo_branco_4k.png)
+
 ## Como rodar
 
 Requer Python 3 e Google Chrome. Fora do macOS, informe o caminho do Chrome na variável `CHROME`.
@@ -15,6 +17,12 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 Os resultados ficam em `saida/`: tabela completada (CSV), página HTML e dois MP4 (1080×1350, 30 s).
 
+Para gerar a imagem em 4K do quadro final (3072×3840):
+
+```bash
+.venv/bin/python 3_renderizar.py 899 3840
+```
+
 ## Arquivos
 
 | Arquivo | Função |
@@ -24,6 +32,7 @@ Os resultados ficam em `saida/`: tabela completada (CSV), página HTML e dois MP
 | `3_renderizar.py` | Gera a página e os vídeos |
 | `modelo.html`, `exportar.js` | Desenho da espiral e exportação dos quadros |
 | `extrair_tabela_inmet.js` | Extrai do site do INMET os dias ainda fora do ZIP anual |
+| `imagens/` | Quadro final em 4K, fundo branco |
 | `dados/` | Série convencional 83781 (BDMEP) e dias recentes da A701 |
 
 ## Método

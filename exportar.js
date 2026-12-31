@@ -1,4 +1,4 @@
-(async()=>{const q=new URLSearchParams(location.search),th=q.get('th'),W=1080,H=1350,FPS=30,t=T[th];const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+(async()=>{const q=new URLSearchParams(location.search),th=q.get('th'),W=1080,H=1350,FPS=30,t=T[th],E=(+q.get('h')||H)/H;const cv=document.createElement('canvas');cv.width=Math.round(W*E);cv.height=Math.round(H*E);const c=cv.getContext('2d');c.scale(E,E);
 const A=750,HOLD=150,only=q.get('f');
 for(let f=only?+only:0;f<(only?+only+1:A+HOLD);f++){const p=11+(N-1-11)*Math.min(1,f/(A-1));c.fillStyle=t.bg;c.fillRect(0,0,W,H);
 draw(c,{cx:W/2,cy:735,R:445,th,mode:'r12',p,hi:null});
